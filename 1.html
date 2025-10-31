@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>111</div>
+    <div>z22222</div>
+    <script>
+      let a = 1;
+      let b = 3.4;
+      console.log(typeof a);
+      console.log(typeof b);
+      //1.
+      //   typeof
+      // b.toFixed(2)
+      //let bool=isNaN(b)
+      //2.字符串操作方法
+      var xd = 'sss';
+      var kt = 'bbb';
+      console.log(xd + 'ddd' + kt);
+      //获取长度
+      console.log(kt.length);
+      //转换小大小写
+      console.log(xd.toUpperCase());
+      console.log(xd.toLowerCase());
+      //取出空白
+      var ss = 'sad asd.  adfedf';
+      console.log(ss.trim());
+      var s_s = ss.charAt(1, 3);
+      console.log(s_s);
+      console.log(ss.indexOf('d'));
+      console.log(ss.slice(1, 3));
+      let time = '2025-12-14';
+      let strArr = time.split('-');
+      let time1 = strArr.join('/');
+      console.log(time1);
+      function f(a) {
+        console.log('函数生效了');
+      }
+      f(1);
+      var car = {
+        name: '奔驰',
+        price: 1222222,
+        id: 2,
+        start: function () {
+          console.log('奔驰开车了');
+        },
+        arr: [1, 2, 4, 5, 6],
+      };
+      car.start();
+      let i = 0;
+      let arr = car.arr;
+      while (i < arr.length) {
+        console.log(arr[i]);
+        i += 1;
+      }
+      let personx={
+        age:18,
+        sex:"男",
+        name:'张三',
+        hello:function(){
+          console.log("我是"+this.name)
+        }
+      
+      }
+      function Person(name,age,sex){
+        this.age=age;
+        this.name=name;
+        this.sex=sex;
+      }
+       p1=new Person("张三",14,"女")
+       p1.hobby=['唱歌','跳舞','打篮球']
+      personx.age
+      personx.hello()
+      console.log(p1)
+      
+    </script>
+  </body>
+</html>

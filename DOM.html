@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>啦啦阿拉</h1>
+    <script>
+        var h1=document.querySelector("h1")
+        h1.innerHTML="<strong>222</strong>"
+        axios.get('http://localhost:8089/api/v1/pub/video/list_banner').then(
+            function(res){
+                console.log(res)
+            }
+        ).catch(function(error){
+            console.log("error")
+        });
+        let s=(19*60)/1.5;
+        s/=60;
+        console.log(s)
+    </script>
+</body>
+</html>

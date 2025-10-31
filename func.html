@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function sort(array, length) {
+        if (length === 0) {
+          return;
+        }
+
+        for (let i = 0; i < length - 1; i++) {
+          if (array[i] > array[i + 1]) {
+            swap(array, i, i + 1);
+          }
+        }
+        sort(array, length - 1);
+      }
+
+      function swap(array, index1, index2) {
+        let temp = array[index1];
+        array[index1] = array[index2];
+        array[index2] = temp;
+      }
+
+      let arr = [3, 5, 2, 6, 8, 1, 4];
+      sort(arr, arr.length);
+      console.log(arr);
+
+      let i = 0;
+      setInterval(() => {
+        console.log(i);
+        i++;
+      }, 100);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 1. 创建AJAX对象（兼容IE6/5）
+var xhr
+if (window.XMLHttpRequest) {
+  xhr = new XMLHttpRequest();
+} else { // 兼容IE6、IE5
+  xhr = new ActiveXObject("Microsoft.XMLHTTP");
+}
+
+// 2. 设置请求地址及方式
+/*
+第一个参数是用于指定请求的方式，一般用大写
+第二个参数代表请求的URL
+第三个参数是表示是否异步发送请求的布尔值，如果不填写，默认为true，表示异步发送，同步已经被弃用
+*/
+xhr.open("GET", "http://localhost:8089/api/v1/pub/video/list_banner")
+
+// 3. 发送请求
+xhr.send()
+
+// 4. 注册事件，接收响应
+/*
+注册事件。onreadystatechange事件，状态改变时就会调用。
+如果要在数据完整请求回来的时候才调用，我们需要手动写一些判断的逻辑。
+*/
+xhr.onreadystatechange = function () {
+  console.log('readyState:', xhr.readyState, 'status:', xhr.status);
+  // 为了保证数据完整返回，我们一般会判断两个值
+  if (xhr.readyState === 4) {
+    if (xhr.status === 200) {
+      console.log('响应数据:', xhr.responseText);
+      console.log(JSON.parse(xhr.responseText))
+    } else {
+      console.log('请求失败，详细信息:', {
+        status: xhr.status,
+        statusText: xhr.statusText,
+        responseText: xhr.responseText
+      });
+      alert('请求失败，HTTP状态码: ' + xhr.status + ' ' + xhr.statusText);
+    }
+  }
+};
+
+// 添加错误处理
+xhr.onerror = function() {
+  console.log('网络错误或跨域错误');
+  alert('网络错误，可能是跨域问题');
+};
+    </script>
+</body>
+</html>
